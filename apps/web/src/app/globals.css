@@ -15,11 +15,19 @@ html {
 }
 
 body {
-  @apply bg-white text-slate-900 antialiased dark:bg-[#050E24] dark:text-slate-100;
+  @apply bg-[#F5F7FC] text-slate-900 antialiased dark:bg-[#050E24] dark:text-slate-100;
 }
 
-/* Subtle brand utilities */
 .bch-gradient-hero {
-  background: radial-gradient(circle at 80% 20%, rgba(11, 79, 214, 0.22), transparent 50%),
+  background: radial-gradient(circle at 85% 20%, rgba(11, 79, 214, 0.28), transparent 50%),
               linear-gradient(135deg, #061A40 0%, #0A2E75 55%, #061A40 100%);
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

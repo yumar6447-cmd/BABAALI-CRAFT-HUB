@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Briefcase, CheckCircle2, Clock } from "lucide-react";
 import { PRO_SERVICES, SAMPLE_FREELANCERS } from "@/lib/sample-data";
@@ -61,7 +62,7 @@ export default function ProPage() {
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {filtered.map((pro) => (
-              <div key={pro.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0A1E46]">
+              <Link key={pro.id} href={`/pro/${pro.id}`} className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#D91E2A] dark:border-slate-800 dark:bg-[#0A1E46]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-[#0B4FD6] dark:bg-blue-950 dark:text-blue-300">
                     <Briefcase className="h-3 w-3" /> {pro.service}
@@ -80,7 +81,7 @@ export default function ProPage() {
                     <Clock className="h-3 w-3" /> {pro.deliveryDays} days
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 

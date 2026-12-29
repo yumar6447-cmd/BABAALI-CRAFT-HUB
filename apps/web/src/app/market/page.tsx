@@ -1,19 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Heart, Search, ShoppingCart } from "lucide-react";
-import { MARKET_CATEGORIES, SAMPLE_PRODUCTS } from "@/lib/sample-data";
+import { MARKET_CATEGORIES } from "@/lib/sample-data";
 import { formatMinorCurrency } from "@/lib/supabase";
 import { useApp } from "@/components/AppProvider";
 
-export default function MarketPage() {
-  const { addToCart, wishlist, toggleWishlist, cart } = useApp();
-  const [query, setQuery] = useState("");
-  const [selectedCat, setSelectedCat] = useState("All");
+function MarketContent() {
+  const searchParams = useSearchParams();
+  const { addToCart, wishlist, toggleWishlist, cart, products } = useApp();
+  const [query, setQuery] = useState(searchParams.get("q") ?? "");
+  const [selectedCat, setSelectedCat] = useState(searchParams.get("category") ?? "All");
   const cartCount = cart.reduce((s, i) => s + i.quantity, 0);
 
-  const filtered = SAMPLE_PRODUCTS.filter((p) => {
+  useEffect(() => {
+    const q = searchParams.get("q");
+    const cat = searchParams.get("category");
+    if (q !== null) setQuery(q);
+    if (cat !== null) setSelectedCat(cat);
+  }, [searchParams]);
+
+  const filtered = products.filter((p) => {
     const matchesCat = selectedCat === "All" || p.category === selectedCat;
     const matchesQuery =
       !query.trim() ||
@@ -133,5 +142,13 @@ export default function MarketPage() {
         </p>
       )}
     </div>
+  );
+}
+
+export default function MarketPage() {
+  return (
+    <Suspense fallback={<div className="p-10 text-center text-sm text-slate-500">Loading market...</div>}>
+      <MarketContent />
+    </Suspense>
   );
 }
