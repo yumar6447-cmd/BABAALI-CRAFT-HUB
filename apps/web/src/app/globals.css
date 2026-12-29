@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bch-blue: #0B4FD6;
+  --bch-navy: #061A40;
+  --bch-red: #D91E2A;
+  --bch-gold: #F4B400;
+  --bch-green: #0F7A3A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-900 antialiased dark:bg-[#050E24] dark:text-slate-100;
+}
+
+/* Subtle brand utilities */
+.bch-gradient-hero {
+  background: radial-gradient(circle at 80% 20%, rgba(11, 79, 214, 0.22), transparent 50%),
+              linear-gradient(135deg, #061A40 0%, #0A2E75 55%, #061A40 100%);
+}

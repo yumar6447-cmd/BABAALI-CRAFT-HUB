@@ -1,0 +1,24 @@
+{
+  "name": "BabaAli CraftHub (BCH)",
+  "short_name": "BCH",
+  "description": "Learn. Create. Showcase. Sell. Grow. Global creative learning, marketplace, freelancing, custom printing, and community ecosystem.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#061A40",
+  "theme_color": "#0B4FD6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/branding/bch-logo-full.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Academy", "url": "/academy" },
+    { "name": "Market", "url": "/market" },
+    { "name": "Print", "url": "/print" },
+    { "name": "Verify Certificate", "url": "/verify" }
+  ]
+}
